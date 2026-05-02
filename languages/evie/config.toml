@@ -1,0 +1,12 @@
+name = "Evie"
+grammar = "evie"
+path_suffixes = ["ev"]
+line_comments = ["//"]
+block_comments = [ { start = "/*", end = "*/" } ]
+brackets = [
+    { start = "{", end = "}", close = true, newline = true },
+    { start = "[", end = "]", close = true, newline = true },
+    { start = "(", end = ")", close = true, newline = true },
+    { start = "\"", end = "\"", close = true, newline = false },
+    { start = "`", end = "`", close = true, newline = false },
+]

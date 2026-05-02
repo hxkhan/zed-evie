@@ -1,0 +1,10 @@
+id = "evie"
+name = "Evie"
+version = "0.1.0"
+schema_version = 1
+authors = ["Hassan <mail@hxkhan.dev>"]
+description = "Support for the Evie programming language"
+
+[grammars.evie]
+repository = "https://github.com/hxkhan/tree-sitter-evie"
+rev = "main"
