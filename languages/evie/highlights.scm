@@ -1,26 +1,50 @@
+; Variables
 (identifier) @variable
 
+
 (variable_declaration
-  name: (identifier) @function)
+  name: (identifier) @variable)
+ 
+; Types
+(variable_declaration type: (identifier) @type)
+ 
+(struct_definition name: (identifier) @type)
+(struct_definition parent: (identifier) @type)
 
-; Function definitions and calls
+(struct_field name: (identifier) @variable)
+(struct_field type: (identifier) @type)
+ 
+(object_literal type: (identifier) @type)
+ 
+(call_expression function: (member_expression
+  object: (identifier) @type)
+  (#match? @type "^[A-Z]"))
+ 
+; Function definitions, parameters, and calls
 (function_declaration name: (identifier) @function)
-(lambda_expression (parameter_list (identifier) @variable.parameter))
-(parameter_list (identifier) @variable.parameter)
+(function_declaration return_type: (identifier) @type) ; FIX: Highlights function return types (e.g., float)
 
+(parameter_declaration name: (identifier) @variable)
+(parameter_declaration type: (identifier) @type)     ; FIX: Highlights parameter types (e.g., rectangle)
+ 
 (call_expression function: (identifier) @function)
 (call_expression function: (member_expression property: (identifier) @function))
-
+ 
 ; Package
 (package_clause name: (identifier) @module)
+ 
 
+(switch_statement name: (identifier) @variable)
+ 
 ; Keywords
 [
   "package"
   "imports"
   "fn"
+  "let"
   "var"
   "while"
+  "for"
   "echo"
   "await"
   "return"
@@ -29,6 +53,7 @@
   "go"
   "switch"
   "case"
+  "default"
   "struct"
   "nil"
   "true"
@@ -37,19 +62,24 @@
   "catch"
   "continue"
   "break"
+  "throw"
 ] @keyword
-
+ 
 (number) @number
 (string) @string
 (comment) @comment
-
+ 
+; Operators
 (operator) @operator
 ":=" @operator
 
+
+(postfix_expression operator: _ @operator)
+ 
 (template_literal) @string
 (template_expression "{" @punctuation.special)
 (template_expression "}" @punctuation.special)
-
+ 
 ; Punctuation
 [
   "("
@@ -59,15 +89,13 @@
   "{"
   "}"
 ] @punctuation.bracket
-
+ 
 [
   ","
   ";"
   ":"
   "=>"
+  "->"
 ] @punctuation.delimiter
-
+ 
 "?" @punctuation.special
-
-(template_expression "{" @punctuation.special)
-(template_expression "}" @punctuation.special)
