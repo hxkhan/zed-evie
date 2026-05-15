@@ -36,34 +36,46 @@
 
 (switch_statement name: (identifier) @variable)
  
-; Keywords
+; General Keywords
 [
   "package"
   "imports"
   "fn"
   "let"
   "var"
-  "while"
-  "for"
   "echo"
-  "await"
-  "return"
+  "struct"
+  "is"
+] @keyword
+
+; Control Flow Keywords
+[
   "if"
   "else"
-  "go"
+  "while"
+  "for"
+  "return"
+  "break"
+  "continue"
   "switch"
   "case"
   "default"
-  "struct"
-  "nil"
+  "throw"
+  "catch"
+  "await"
+  "go"
+] @keyword.control
+
+; Booleans
+[
   "true"
   "false"
-  "is"
-  "catch"
-  "continue"
-  "break"
-  "throw"
-] @keyword
+] @boolean
+
+; Built-in Constants
+[
+  "nil"
+] @constant.builtin
  
 (number) @number
 (string) @string
