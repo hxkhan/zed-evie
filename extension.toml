@@ -1,10 +1,15 @@
 id = "evie"
 name = "Evie"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["Hassan <mail@hxkhan.dev>"]
 description = "Support for the Evie programming language"
+repository = "https://github.com/hxkhan/zed-evie"
 
 [grammars.evie]
 repository = "https://github.com/hxkhan/tree-sitter-evie"
 rev = "main"
+
+[language_servers.evie]
+name = "Evie"
+languages = ["Evie"]

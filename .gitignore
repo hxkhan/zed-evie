@@ -1,0 +1,4 @@
+# what Zed and cargo build from the sources
+/target/
+/extension.wasm
+Cargo.lock

@@ -1,0 +1,13 @@
+[
+  {
+    "label": "evie $ZED_RELATIVE_FILE",
+    "command": "evie",
+    "args": ["$ZED_FILE"],
+    "tags": ["evie-main"]
+  },
+  {
+    "label": "evie --check $ZED_RELATIVE_FILE",
+    "command": "evie",
+    "args": ["--check", "$ZED_FILE"]
+  }
+]

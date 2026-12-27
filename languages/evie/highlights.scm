@@ -1,113 +1,120 @@
-; Variables
+; Zed applies the last pattern that matches a node, so the general patterns
+; come first and the specific ones after them.
+
 (identifier) @variable
 
+((identifier) @variable.special
+  (#eq? @variable.special "this"))
 
-(variable_declaration
-  name: (identifier) @variable)
- 
-; Types
-(variable_declaration type: (identifier) @type)
- 
-(struct_definition name: (identifier) @type)
-(struct_definition parent: (identifier) @type)
+(super) @variable.special
 
-(struct_field name: (identifier) @variable)
-(struct_field type: (identifier) @type)
- 
-(object_literal type: (identifier) @type)
- 
-(call_expression function: (member_expression
-  object: (identifier) @type)
-  (#match? @type "^[A-Z]"))
- 
-; Function definitions, parameters, and calls
+; Packages
+(package_clause name: (identifier) @namespace)
+(import_spec alias: (identifier) @namespace)
+
+; Members
+(member_expression property: (identifier) @property)
+(pair key: (identifier) @property)
+
+; Functions
+(parameter_list (identifier) @variable.parameter)
+(variadic_parameter name: (identifier) @variable.parameter)
+
 (function_declaration name: (identifier) @function)
-(function_declaration return_type: (identifier) @type) ; FIX: Highlights function return types (e.g., float)
+(function_expression name: (identifier) @function)
 
-(parameter_declaration name: (identifier) @variable)
-(parameter_declaration type: (identifier) @type)     ; FIX: Highlights parameter types (e.g., rectangle)
- 
 (call_expression function: (identifier) @function)
-(call_expression function: (member_expression property: (identifier) @function))
- 
-; Package
-(package_clause name: (identifier) @module)
- 
+(call_expression function: (member_expression property: (identifier) @function.method))
+(await_group_expression kind: (identifier) @function.builtin)
 
-(switch_statement name: (identifier) @variable)
- 
-; General Keywords
+; Classes and types
+(class_declaration name: (identifier) @type)
+(class_declaration parent: (identifier) @type)
+(class_declaration fields: (parameter_list (identifier) @property))
+
+(is_expression type: (identifier) @type)
+
+; a call of a capitalised name makes an instance, as in Point(1, 2)
+((call_expression function: (identifier) @type)
+  (#match? @type "^[A-Z]"))
+
+((is_expression type: (identifier) @type.builtin)
+  (#any-of? @type.builtin "number" "bool" "string" "buffer" "array" "object" "task" "error"))
+
+; Keywords
 [
   "package"
   "imports"
+  "as"
   "fn"
-  "let"
+  "class"
   "var"
+  "const"
   "echo"
-  "struct"
   "is"
+  "in"
 ] @keyword
 
-; Control Flow Keywords
 [
   "if"
   "else"
   "while"
   "for"
-  "return"
-  "break"
-  "continue"
   "switch"
   "case"
   "default"
+  "return"
   "throw"
   "catch"
-  "await"
   "go"
+  "await"
+  "atomic"
+  (break_statement)
+  (continue_statement)
 ] @keyword.control
 
-; Booleans
-[
-  "true"
-  "false"
-] @boolean
-
-; Built-in Constants
-[
-  "nil"
-] @constant.builtin
- 
+; Literals
 (number) @number
+[(true) (false)] @boolean
+(nil) @constant.builtin
+
 (string) @string
+(template_string) @string
+(escape_sequence) @string.escape
+
+(interpolation) @embedded
+(interpolation ["{" "}"] @punctuation.special)
+
 (comment) @comment
- 
+
 ; Operators
-(operator) @operator
-":=" @operator
-
-
-(postfix_expression operator: _ @operator)
- 
-(template_literal) @string
-(template_expression "{" @punctuation.special)
-(template_expression "}" @punctuation.special)
- 
-; Punctuation
 [
-  "("
-  ")"
-  "["
-  "]"
-  "{"
-  "}"
-] @punctuation.bracket
- 
-[
-  ","
-  ";"
-  ":"
+  "+"
+  "-"
+  "*"
+  "/"
+  "%"
+  "=="
+  "!="
+  "<"
+  "<="
+  ">"
+  ">="
+  "&&"
+  "||"
+  "!"
+  "="
+  ":="
+  "+="
+  "-="
+  "*="
+  "/="
+  "%="
   "=>"
-  "->"
-] @punctuation.delimiter
- 
-"?" @punctuation.special
+  "..."
+  "?"
+] @operator
+
+; Punctuation
+["(" ")" "[" "]" "{" "}"] @punctuation.bracket
+["," ";" ":" "."] @punctuation.delimiter
