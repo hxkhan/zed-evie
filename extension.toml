@@ -8,7 +8,7 @@ repository = "https://github.com/hxkhan/zed-evie"
 
 [grammars.evie]
 repository = "https://github.com/hxkhan/tree-sitter-evie"
-rev = "9b1229dde001360c73e6a249901a23672adb6158"
+rev = "edd4ba0020cd7efd4a885987c23f401a94edad01"
 
 [language_servers.evie]
 name = "Evie"
