@@ -79,6 +79,7 @@
 (nil) @constant.builtin
 
 (string) @string
+(raw_string) @string
 (template_string) @string
 (escape_sequence) @string.escape
 
